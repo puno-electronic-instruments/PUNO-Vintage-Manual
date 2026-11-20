@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PUNO Vintage Series 2.1.0 — User Manual</title>
+  <title>PUNO Vintage Series 2.2.0 — User Manual</title>
   <style>
     :root {
       color-scheme: light;
@@ -74,6 +74,7 @@
       height: auto;
       justify-self: end;
     }
+    #vela-dynamics .module-panel { width: 382px; }
     footer { padding: 1.25rem 0 3rem; border-top: 1px solid #c5c9bc; }
     @media (max-width: 48rem) {
       nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -90,7 +91,7 @@
     <img class="brand-logo" src="assets/PUNO-Signal-Primary.svg"
          width="224" height="90" alt="PUNO Electronic Instruments">
     <p>Manual for VCV Rack 2</p>
-    <h1>PUNO Vintage Series 2.1.0 — User Manual</h1>
+    <h1>PUNO Vintage Series 2.2.0 — User Manual</h1>
   </header>
   <section aria-labelledby="series-introduction">
     <h2 id="series-introduction">The Essence of Modular Synthesis</h2>
@@ -129,6 +130,7 @@
         <li><a href="#kelvor-dist">KELVOR DIST</a></li>
         <li><a href="#nastro-tape">NASTRO TAPE</a></li>
         <li><a href="#molla-verb">MOLLA VERB</a></li>
+        <li><a href="#vela-dynamics">VELA DYNAMICS</a></li>
     </ul>
   </nav>
   <main>
@@ -544,10 +546,31 @@
              width="148" height="449" alt="PUNO MOLLA VERB panel with DWELL, TONE, DRY and WET knobs, AUDIO IN, LEFT OUT and RIGHT OUT">
       </div>
     </section>
+    <section id="vela-dynamics">
+      <h2>VELA DYNAMICS</h2>
+      <div class="module-layout">
+        <div>
+          <h3>Overview</h3>
+          <p>VELA DYNAMICS is a 21 HP stereo compressor and limiter with linked RMS detection. The louder channel determines the gain reduction applied to both sides, preserving the stereo balance. Two independent VU meters show the left and right signal levels.</p>
+          <h3>Controls and connections</h3>
+          <p>Patch a stereo signal into <strong>IN L</strong> and <strong>IN R</strong> and monitor <strong>OUT L</strong> and <strong>OUT R</strong>. <strong>THRESHOLD</strong> (−30 to +10 dB) sets where gain reduction begins. <strong>RELEASE</strong> (100–1500 ms) sets how quickly gain recovers. <strong>OUTPUT</strong> (−12 to +12 dB) adjusts the processed output level.</p>
+          <p><strong>COMP</strong> uses a 3:1 ratio and a soft knee. <strong>LIMIT</strong> uses a 10:1 ratio and a faster attack to control transients. <strong>ACTIVE</strong> engages processing, and <strong>BYPASS</strong> crossfades to the time-aligned dry signal.</p>
+          <h3>Reading the VU meters</h3>
+          <p>Set <strong>VU</strong> to <strong>INPUT</strong> to see the incoming levels or <strong>OUTPUT</strong> to see the signals sent to the output jacks. Both meters remain active in bypass. The red arc begins at the nominal reference of 0 VU, calibrated to a 5 V peak sine wave. The backlight turns amber as Rack’s Room Brightness decreases.</p>
+          <h3>Try it</h3>
+          <p>Patch a stereo drum mix into VELA and start in <strong>COMP</strong>. Lower <strong>THRESHOLD</strong> until the louder hits are controlled, then adjust <strong>RELEASE</strong> so the gain recovers between hits. Match the listening level with <strong>OUTPUT</strong> and compare with <strong>BYPASS</strong>. Try <strong>LIMIT</strong> for faster transient control.</p>
+          <h3>Important notes</h3>
+          <p>Each input reads only the first voice of a polyphonic cable and each output is mono. A signal patched to only one side stays on that side.</p>
+        </div>
+        <img class="module-panel" src="assets/screenshots/vela-dynamics.png"
+             width="1940" height="2286" alt="PUNO VELA DYNAMICS panel with two VU meters, three knobs, three switches and four jacks">
+      </div>
+    </section>
   </main>
   <footer>
     <a href="#indice">Back to module index</a>
     <p>Contact: <a href="mailto:hello@punoelectronicinstruments.com">hello@punoelectronicinstruments.com</a></p>
+    <p>Website: <a href="https://www.punoelectronicinstruments.com">www.punoelectronicinstruments.com</a></p>
   </footer>
 </body>
 </html>
