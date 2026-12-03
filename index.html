@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PUNO Vintage Series 2.2.0 — User Manual</title>
+  <title>PUNO Vintage Series 2.3.0 — User Manual</title>
   <style>
     :root {
       color-scheme: light;
@@ -91,7 +91,7 @@
     <img class="brand-logo" src="assets/PUNO-Signal-Primary.svg"
          width="224" height="90" alt="PUNO Electronic Instruments">
     <p>Manual for VCV Rack 2</p>
-    <h1>PUNO Vintage Series 2.2.0 — User Manual</h1>
+    <h1>PUNO Vintage Series 2.3.0 — User Manual</h1>
   </header>
   <section aria-labelledby="series-introduction">
     <h2 id="series-introduction">The Essence of Modular Synthesis</h2>
@@ -131,6 +131,7 @@
         <li><a href="#nastro-tape">NASTRO TAPE</a></li>
         <li><a href="#molla-verb">MOLLA VERB</a></li>
         <li><a href="#vela-dynamics">VELA DYNAMICS</a></li>
+        <li><a href="#axis-pan">AXIS PAN</a></li>
     </ul>
   </nav>
   <main>
@@ -564,6 +565,24 @@
         </div>
         <img class="module-panel" src="assets/screenshots/vela-dynamics.png"
              width="1940" height="2286" alt="PUNO VELA DYNAMICS panel with two VU meters, three knobs, three switches and four jacks">
+      </div>
+    </section>
+    <section id="axis-pan">
+      <h2>AXIS PAN</h2>
+      <div class="module-layout">
+        <div>
+          <h3>Overview</h3>
+          <p>AXIS PAN is a 7 HP voltage-controlled panner with a mono audio input and two outputs for stereo placement. Its equal-power law keeps the combined power of the two outputs constant as the signal moves between them. At the center, each output is about 3 dB below the input level.</p>
+          <h3>Controls and connections</h3>
+          <p>Patch a mono signal into <strong>AUDIO IN</strong> and send <strong>LEFT</strong> and <strong>RIGHT</strong> to a stereo listening path. <strong>PAN</strong> sets the position from hard left to hard right. Patch a bipolar modulator into <strong>PAN CV</strong> and turn up <strong>ATT</strong> to set its depth. The nominal CV range is ±5 V. Positive voltage moves the sound right, and negative voltage moves it left.</p>
+          <h3>Try it</h3>
+          <p>Patch a slow triangle LFO into <strong>PAN CV</strong>, center <strong>PAN</strong>, and raise <strong>ATT</strong> until a melody moves across the stereo field. Try a stepped CV for rhythmic changes in position, or shift <strong>PAN</strong> to keep the motion on one side.</p>
+          <h3>Important notes</h3>
+          <p>With the E15 response, the CV contribution takes about 15 ms to travel across the full pan range. Smaller changes settle sooner. This softens abrupt CV steps and reduces the depth of fast modulation. Manual <strong>PAN</strong> and <strong>ATT</strong> movements have nominal 1 ms ramps. When you unplug <strong>PAN CV</strong>, the sound returns smoothly to the manual position.</p>
+          <p>Each input reads only the first voice of a polyphonic cable. Both outputs are mono and their levels are independent of which output jacks are connected.</p>
+        </div>
+        <img class="module-panel" src="assets/screenshots/axis-pan.png"
+             width="125" height="453" alt="AXIS PAN M03 panel with PAN and ATT knobs, AUDIO IN, PAN CV, and LEFT and RIGHT outputs">
       </div>
     </section>
   </main>
