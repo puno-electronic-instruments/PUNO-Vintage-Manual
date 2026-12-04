@@ -90,7 +90,7 @@
   <header>
     <img class="brand-logo" src="assets/PUNO-Signal-Primary.svg"
          width="224" height="90" alt="PUNO Electronic Instruments">
-    <p>Manual for VCV Rack 2</p>
+    <p>Manual for VCV Rack 2 · Local 2.3.0 edition, 28 modules</p>
     <h1>PUNO Vintage Series 2.3.0 — User Manual</h1>
   </header>
   <section aria-labelledby="series-introduction">
@@ -132,6 +132,7 @@
         <li><a href="#molla-verb">MOLLA VERB</a></li>
         <li><a href="#vela-dynamics">VELA DYNAMICS</a></li>
         <li><a href="#axis-pan">AXIS PAN</a></li>
+        <li><a href="#motus-follow">MOTUS FOLLOW</a></li>
     </ul>
   </nav>
   <main>
@@ -584,6 +585,21 @@
         <img class="module-panel" src="assets/screenshots/axis-pan.png"
              width="125" height="453" alt="AXIS PAN M03 panel with PAN and ATT knobs, AUDIO IN, PAN CV, and LEFT and RIGHT outputs">
       </div>
+    </section>
+    <section id="motus-follow">
+      <h2>MOTUS FOLLOW</h2>
+      <h3>Overview</h3>
+      <p>MOTUS FOLLOW is a 7 HP mono peak envelope follower and gate. It turns the magnitude of an audio or CV signal into a smooth control voltage and compares that envelope with a threshold.</p>
+      <h3>Controls and connections</h3>
+      <ul>
+        <li><strong>SENS</strong> sets input gain from 0× to 4×. Default: 1×.</li>
+        <li><strong>ATTACK</strong> sets the rise time from 1 to 250 ms. Default: 10 ms.</li>
+        <li><strong>RELEASE</strong> sets the fall time from 10 to 2000 ms. Default: 100 ms.</li>
+        <li><strong>THRESH</strong> sets the gate opening threshold from 0 to 10 V. Default: 2.5 V.</li>
+      </ul>
+      <p>ATTACK and RELEASE use logarithmic controls. <strong>IN</strong> accepts bipolar audio and CV. On a polyphonic cable, the module reads the first channel. <strong>ENV</strong> outputs a 0–10 V envelope, and its LED follows the output level. <strong>GATE</strong> outputs 0 or +10 V, and its LED shows whether the gate is open. The effective minimum opening threshold is 0.1 V, with 0.1 V of hysteresis. Both outputs are mono.</p>
+      <h3>Try it</h3>
+      <p>Send a drum loop or a pulsing synth voice to <strong>IN</strong>. Patch <strong>ENV</strong> to the cutoff CV input of <a href="#form-vcf">FORM VCF</a> to open the filter on accents. Shorten ATTACK for sharper accents, or lengthen RELEASE for a slower closing sweep. Use <strong>GATE</strong> to trigger another voice when peaks cross the threshold.</p>
     </section>
   </main>
   <footer>
