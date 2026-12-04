@@ -148,7 +148,7 @@
           <p>Select pulse and set <strong>PW</strong> near the middle. Patch <strong>CYCLE LFO</strong> on <strong>LOW</strong> with <strong>LEVEL</strong> at <strong>1/10</strong> into <strong>PWM IN</strong>. Send <strong>OUT</strong> through <strong>FORM VCF</strong> and listen for movement in the harmonics while the oscillator pitch stays steady.</p>
         </div>
         <img class="module-panel" src="assets/screenshots/origin-vco.png"
-             width="142" height="415" alt="ORIGIN VCO module screenshot">
+             width="125" height="452" alt="ORIGIN VCO module screenshot">
       </div>
     </section>
     <section id="form-vcf">
@@ -166,7 +166,7 @@
           <p>The <strong>CUTOFF</strong> tooltip shows the nominal frequency set by the knob and the effective frequency after CV and the sample-rate limit. The two values can differ even with the CV inputs unpatched.</p>
         </div>
         <img class="module-panel" src="assets/screenshots/form-vcf.png"
-             width="142" height="429" alt="FORM VCF module screenshot">
+             width="125" height="451" alt="FORM VCF module screenshot">
       </div>
     </section>
     <section id="dyn-vca">
@@ -182,7 +182,7 @@
           <p>Mix a sawtooth from <strong>ORIGIN VCO</strong> with a little <strong>HISS NOISE</strong> at <strong>IN 1</strong> and <strong>IN 2</strong>. With <strong>GAIN</strong> down, open <strong>CV 1</strong> clockwise and patch <strong>CONTOUR ADSR OUT +</strong> into it. Use the same envelope to compare <strong>LIN</strong> and <strong>EXP</strong> at <strong>OUT</strong>, listening to how the noise and oscillator emerge together.</p>
         </div>
         <img class="module-panel" src="assets/screenshots/dyn-vca.png"
-             width="142" height="440" alt="DYN VCA module screenshot">
+             width="125" height="451" alt="DYN VCA module screenshot">
       </div>
     </section>
     <section id="contour-adsr">
@@ -588,18 +588,24 @@
     </section>
     <section id="motus-follow">
       <h2>MOTUS FOLLOW</h2>
-      <h3>Overview</h3>
-      <p>MOTUS FOLLOW is a 7 HP mono peak envelope follower and gate. It turns the magnitude of an audio or CV signal into a smooth control voltage and compares that envelope with a threshold.</p>
-      <h3>Controls and connections</h3>
-      <ul>
-        <li><strong>SENS</strong> sets input gain from 0× to 4×. Default: 1×.</li>
-        <li><strong>ATTACK</strong> sets the rise time from 1 to 250 ms. Default: 10 ms.</li>
-        <li><strong>RELEASE</strong> sets the fall time from 10 to 2000 ms. Default: 100 ms.</li>
-        <li><strong>THRESH</strong> sets the gate opening threshold from 0 to 10 V. Default: 2.5 V.</li>
-      </ul>
-      <p>ATTACK and RELEASE use logarithmic controls. <strong>IN</strong> accepts bipolar audio and CV. On a polyphonic cable, the module reads the first channel. <strong>ENV</strong> outputs a 0–10 V envelope, and its LED follows the output level. <strong>GATE</strong> outputs 0 or +10 V, and its LED shows whether the gate is open. The effective minimum opening threshold is 0.1 V, with 0.1 V of hysteresis. Both outputs are mono.</p>
-      <h3>Try it</h3>
-      <p>Send a drum loop or a pulsing synth voice to <strong>IN</strong>. Patch <strong>ENV</strong> to the cutoff CV input of <a href="#form-vcf">FORM VCF</a> to open the filter on accents. Shorten ATTACK for sharper accents, or lengthen RELEASE for a slower closing sweep. Use <strong>GATE</strong> to trigger another voice when peaks cross the threshold.</p>
+      <div class="module-layout">
+        <div>
+          <h3>Overview</h3>
+          <p>MOTUS FOLLOW is a 7 HP mono peak envelope follower and gate. It turns the magnitude of an audio or CV signal into a smooth control voltage and compares that envelope with a threshold.</p>
+          <h3>Controls and connections</h3>
+          <ul>
+            <li><strong>SENS</strong> sets input gain from 0× to 4×. Default: 1×.</li>
+            <li><strong>ATTACK</strong> sets the rise time from 1 to 250 ms. Default: 10 ms.</li>
+            <li><strong>RELEASE</strong> sets the fall time from 10 to 2000 ms. Default: 100 ms.</li>
+            <li><strong>THRESH</strong> sets the gate opening threshold from 0 to 10 V. Default: 2.5 V.</li>
+          </ul>
+          <p>ATTACK and RELEASE use logarithmic controls. <strong>IN</strong> accepts bipolar audio and CV. On a polyphonic cable, the module reads the first channel. <strong>ENV</strong> outputs a 0–10 V envelope, and its LED follows the output level. <strong>GATE</strong> outputs 0 or +10 V, and its LED shows whether the gate is open. The effective minimum opening threshold is 0.1 V, with 0.1 V of hysteresis. Both outputs are mono.</p>
+          <h3>Try it</h3>
+          <p>Send a drum loop or a pulsing synth voice to <strong>IN</strong>. Patch <strong>ENV</strong> to the cutoff CV input of <a href="#form-vcf">FORM VCF</a> to open the filter on accents. Shorten ATTACK for sharper accents, or lengthen RELEASE for a slower closing sweep. Use <strong>GATE</strong> to trigger another voice when peaks cross the threshold.</p>
+        </div>
+        <img class="module-panel" src="assets/screenshots/motus-follow.png"
+             width="125" height="452" alt="MOTUS FOLLOW panel with SENS, ATTACK, RELEASE and THRESH knobs, IN, ENV and GATE jacks, and two LEDs">
+      </div>
     </section>
   </main>
   <footer>
