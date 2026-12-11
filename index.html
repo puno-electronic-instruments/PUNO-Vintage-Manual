@@ -90,7 +90,7 @@
   <header>
     <img class="brand-logo" src="assets/PUNO-Signal-Primary.svg"
          width="224" height="90" alt="PUNO Electronic Instruments">
-    <p>Manual for VCV Rack 2 · Local 2.3.0 edition, 28 modules</p>
+    <p>Manual for VCV Rack 2 · Local 2.3.0 edition, 29 modules</p>
     <h1>PUNO Vintage Series 2.3.0 — User Manual</h1>
   </header>
   <section aria-labelledby="series-introduction">
@@ -133,6 +133,7 @@
         <li><a href="#vela-dynamics">VELA DYNAMICS</a></li>
         <li><a href="#axis-pan">AXIS PAN</a></li>
         <li><a href="#motus-follow">MOTUS FOLLOW</a></li>
+        <li><a href="#limen-comp">LIMEN COMP</a></li>
     </ul>
   </nav>
   <main>
@@ -605,6 +606,29 @@
         </div>
         <img class="module-panel" src="assets/screenshots/motus-follow.png"
              width="125" height="452" alt="MOTUS FOLLOW panel with SENS, ATTACK, RELEASE and THRESH knobs, IN, ENV and GATE jacks, and two LEDs">
+      </div>
+    </section>
+    <section id="limen-comp">
+      <h2>LIMEN COMP</h2>
+      <div class="module-layout">
+        <div>
+          <h3>Overview</h3>
+          <p>LIMEN COMP is a 7 HP mono voltage-controlled comparator for CV and audio. It compares an input signal with a threshold and sends the result to two complementary gate outputs.</p>
+          <h3>Controls and connections</h3>
+          <ul>
+            <li><strong>THRESHOLD</strong> sets the manual threshold from −10 to +10 V. It starts at 0 V.</li>
+            <li><strong>ATT</strong> scales <strong>THRESH CV</strong> from 0% to 100%. It starts at 0%.</li>
+            <li><strong>IN</strong> accepts the CV or audio signal to compare. <strong>THRESH CV</strong> accepts bipolar modulation, nominally ±10 V.</li>
+            <li><strong>ABOVE</strong> and <strong>BELOW</strong> each output 0 or +10 V. When one is high, the other is low. Each LED follows its own output.</li>
+          </ul>
+          <p>The effective threshold is the manual threshold plus the attenuated THRESH CV. It can extend beyond ±10 V. ABOVE goes high when IN reaches 5 mV above the effective threshold and low when IN reaches 5 mV below it. Between those points the outputs hold their previous state, giving 10 mV of hysteresis.</p>
+          <h3>Try it</h3>
+          <p>Patch a triangle LFO from <a href="#cycle-lfo">CYCLE LFO</a> into <strong>IN</strong> and send <strong>ABOVE</strong> to an envelope gate input. Raise <strong>THRESHOLD</strong> to shorten the time ABOVE stays high. Send <strong>BELOW</strong> to a second envelope to alternate two voices. For audio-rate pulse-width modulation, patch a triangle oscillator into IN and a slow LFO into <strong>THRESH CV</strong>. Raise <strong>ATT</strong> to vary the pulse width, or return it to 0% to remove the modulation.</p>
+          <h3>Important notes</h3>
+          <p>Both inputs read the first channel of a polyphonic cable. An unpatched input contributes 0 V. On patch load or Initialize, the comparator starts with BELOW high and responds to the incoming signal on the first processed sample. Audio-rate switching produces hard edges that can alias at higher frequencies.</p>
+        </div>
+        <img class="module-panel" src="assets/screenshots/limen-comp.png"
+             width="125" height="452" alt="LIMEN COMP panel with THRESHOLD and ATT knobs, IN and THRESH CV inputs, and two LED-equipped gate outputs">
       </div>
     </section>
   </main>
