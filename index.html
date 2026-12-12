@@ -90,7 +90,7 @@
   <header>
     <img class="brand-logo" src="assets/PUNO-Signal-Primary.svg"
          width="224" height="90" alt="PUNO Electronic Instruments">
-    <p>Manual for VCV Rack 2 · Local 2.3.0 edition, 29 modules</p>
+    <p>Manual for VCV Rack 2 · Local 2.3.0 edition, 35 modules</p>
     <h1>PUNO Vintage Series 2.3.0 — User Manual</h1>
   </header>
   <section aria-labelledby="series-introduction">
@@ -133,7 +133,13 @@
         <li><a href="#vela-dynamics">VELA DYNAMICS</a></li>
         <li><a href="#axis-pan">AXIS PAN</a></li>
         <li><a href="#motus-follow">MOTUS FOLLOW</a></li>
+        <li><a href="#versa-cv">VERSA CV</a></li>
         <li><a href="#limen-comp">LIMEN COMP</a></li>
+        <li><a href="#fusio-mix">FUSIO MIX</a></li>
+        <li><a href="#plica-fold">PLICA FOLD</a></li>
+        <li><a href="#lumen-gate">LUMEN GATE</a></li>
+        <li><a href="#prisma">PRISMA</a></li>
+        <li><a href="#piastra-verb">PIASTRA VERB</a></li>
     </ul>
   </nav>
   <main>
@@ -142,7 +148,7 @@
       <div class="module-layout">
         <div>
           <h3>Overview</h3>
-          <p>An oscillator turns a steady pitch setting or a changing control voltage into a repeating audio waveform. ORIGIN offers three starting spectra. Triangle has relatively little upper harmonic energy, sawtooth is bright and dense, and pulse changes its harmonic balance as its width changes.</p>
+          <p>An oscillator turns a steady pitch setting or a changing control voltage into a repeating audio waveform. ORIGIN gives each waveform a distinct vintage character. The curved sawtooth ramp produces a bright, dense sound. The triangle has softened peaks and a hint of even harmonics. The pulse has gently sloping plateaus and keeps its sharp attack as you vary the width.</p>
           <h3>Controls and connections</h3>
           <p>The upper selector shifts the oscillator by octaves from <strong>32′</strong> through <strong>2′</strong>, and <strong>PITCH</strong> tunes within that register. <strong>WAVE</strong> selects triangle, sawtooth, or pulse at <strong>OUT</strong>. The two pitch modulation inputs, <strong>CV 1</strong> and <strong>CV 2</strong>, are summed after their individual amount controls. With an amount knob fully clockwise, its input follows the 1 V/oct standard. An increase of 1 V raises the pitch by one octave. Lower settings reduce the pitch change per volt. Use one input at full amount for a note sequence and the other at a low amount for vibrato. <strong>PW</strong> sets the resting pulse width, and <strong>PWM IN</strong> moves the width around that setting. Pulse-width modulation applies to the pulse waveform.</p>
           <h3>Try it</h3>
@@ -157,14 +163,14 @@
       <div class="module-layout">
         <div>
           <h3>Overview</h3>
-          <p>FORM is a resonant four-pole low-pass filter with an input mixer. A low-pass filter progressively attenuates frequencies above its cutoff. Resonance emphasizes the area around that cutoff, so a sweep can bring out successive harmonics before they fade away.</p>
+          <p>FORM combines a three-input mixer with a resonant four-pole low-pass filter. With <strong>CUTOFF</strong> fully clockwise and <strong>RESONANCE</strong> at zero, FORM preserves the brightness of the source. As you close the filter, gentle saturation adds warmth. Bass compensation helps keep the low end full as you raise resonance.</p>
           <h3>Controls and connections</h3>
           <p>Set the balance of up to three sources with the knobs above <strong>IN 1–3</strong>. They enter a shared filter, so <strong>CUTOFF</strong> and <strong>RESONANCE</strong> act on the whole mix. Use <strong>LPF</strong> for the main low-pass signal. The <strong>HPF</strong> output adds high-pass filtering to that same signal at <strong>1K</strong>, <strong>2K</strong>, or <strong>5K</strong>. With a suitable cutoff setting, the two stages can leave a narrower band of the source audible. At <strong>OFF</strong>, <strong>HPF</strong> carries the same signal as <strong>LPF</strong>. That selector affects only <strong>HPF</strong>.</p>
-          <p>Each <strong>CV 1–3</strong> knob determines how much its input moves the cutoff and in which direction. The center gives zero modulation. The three contributions add, so a short envelope and a slow LFO can shape the same sweep on different time scales.</p>
+          <p><strong>CUTOFF</strong> spans 20 Hz to 20 kHz. Each <strong>CV 1–3</strong> knob is a linear attenuverter. At center it has no effect. Turn it clockwise to follow the incoming voltage or counterclockwise to invert it. Fully clockwise, each additional volt raises the cutoff target by one octave until it reaches the upper limit. All three contributions add together.</p>
           <h3>Try it</h3>
-          <p>Patch <strong>ORIGIN VCO</strong> on sawtooth into <strong>IN 1</strong> and raise its level. Take <strong>LPF</strong> to your listening chain, then start with a low <strong>CUTOFF</strong> and a little <strong>RESONANCE</strong>. Patch <strong>CONTOUR ADSR</strong> into <strong>CV 1</strong> and increase the amount clockwise. Shorten <strong>DECAY</strong> until the bright opening settles into a darker held tone.</p>
+          <p>Patch a sawtooth from <strong>ORIGIN VCO</strong> into <strong>IN 1</strong> and raise its level. Listen through <strong>LPF</strong>. Set <strong>CUTOFF</strong> to minimum and <strong>CV 1</strong> fully clockwise. Patch the positive output of <strong>CONTOUR ADSR</strong> into <strong>CV 1</strong>. Hold the gate through the attack. The 10 V peak opens the filter fully. Set sustain to 70% and listen as the cutoff falls to 2.56 kHz during decay.</p>
           <h3>Important notes</h3>
-          <p>The <strong>CUTOFF</strong> tooltip shows the nominal frequency set by the knob and the effective frequency after CV and the sample-rate limit. The two values can differ even with the CV inputs unpatched.</p>
+          <p>Raise <strong>RESONANCE</strong> to bring individual harmonics forward as you sweep. The peak becomes increasingly aggressive. Lower your listening level before approaching 70%, where the filter can begin to self-oscillate and produce a tone even without an input. The <strong>CUTOFF</strong> tooltip shows the nominal knob setting, the target after CV and range limits, and the internal pole frequency. The latter can exceed 20 kHz because FORM processes audio at twice the host sample rate.</p>
         </div>
         <img class="module-panel" src="assets/screenshots/form-vcf.png"
              width="125" height="451" alt="FORM VCF module screenshot">
@@ -522,11 +528,11 @@
           <h3>Overview</h3>
           <p>NASTRO TAPE is a 7 HP mono tape delay. Wow and flutter introduce slow and fast variations in the delay time, adding subtle pitch movement to the repeats.</p>
           <h3>Controls and connections</h3>
-          <p>Patch audio into <strong>IN</strong> and take the mix from <strong>OUT</strong>. <strong>TIME</strong> sets the delay from 50 to 500 ms. <strong>FEEDBACK</strong> sets how much of the delayed signal returns to the recording path. <strong>RECORD LEVEL</strong> sets how much of the incoming signal is recorded. <strong>DRY</strong> sets the direct level and <strong>ECHO</strong> sets the delayed level in the output mix. Each of these four level controls ranges from 0 to 100%.</p>
+          <p>Patch audio into <strong>IN</strong> and take the mix from <strong>OUT</strong>. <strong>TIME</strong> sets the delay from 50 to 500 ms. <strong>FEEDBACK</strong> sets how much of the delayed signal returns to the recording path. Raise it and the feedback responds quickly. Turn it down and the echoes already on the tape fade naturally with a smooth, organic release. <strong>RECORD LEVEL</strong> sets how much of the incoming signal is recorded. <strong>DRY</strong> sets the direct level and <strong>ECHO</strong> sets the delayed level in the output mix. Each of these four level controls ranges from 0 to 100%.</p>
           <h3>Try it</h3>
-          <p>Patch a short melody into <strong>IN</strong> and monitor <strong>OUT</strong> through <strong>MAIN MIXER OUTPUT</strong>. Set <strong>TIME</strong> near 250 ms and start with <strong>FEEDBACK</strong> low. Raise it to hear several repeats, then adjust <strong>DRY</strong> and <strong>ECHO</strong> to balance the melody against its repeats. Leave a gap between phrases to hear the pitch movement in the echoes.</p>
+          <p>Patch a short melody into <strong>IN</strong> and monitor <strong>OUT</strong> through <strong>MAIN MIXER OUTPUT</strong>. Set <strong>TIME</strong> near 250 ms and start with <strong>FEEDBACK</strong> low. Raise it to hear several repeats, then adjust <strong>DRY</strong> and <strong>ECHO</strong> to balance the melody against its repeats. Leave a gap between phrases to hear the pitch movement in the echoes. For a more dramatic transition, ease <strong>FEEDBACK</strong> up to self-oscillation, then pull it back and listen as the echoes fade.</p>
           <h3>Important notes</h3>
-          <p>NASTRO TAPE reads the first channel of a polyphonic input and outputs mono. Wow and flutter taper near the ends of the <strong>TIME</strong> range and are inactive at 50 and 500 ms.</p>
+          <p>NASTRO TAPE reads the first channel of a polyphonic input and outputs mono. Wow and flutter taper near the ends of the <strong>TIME</strong> range and are inactive at 50 and 500 ms. At short delay times, a growing oscillation may swell briefly after you turn down <strong>FEEDBACK</strong>. How long the echoes last depends on the delay time and the sound already on the tape.</p>
         </div>
         <img class="module-panel" src="assets/screenshots/nastro-tape.png"
              width="125" height="452" alt="NASTRO TAPE panel with five knobs and IN and OUT jacks">
@@ -608,6 +614,31 @@
              width="125" height="452" alt="MOTUS FOLLOW panel with SENS, ATTACK, RELEASE and THRESH knobs, IN, ENV and GATE jacks, and two LEDs">
       </div>
     </section>
+    <section id="versa-cv">
+      <h2>VERSA CV</h2>
+      <div class="module-layout">
+        <div>
+          <h3>Overview</h3>
+          <p>VERSA CV is a 7 HP dual mono processor for CV and audio, with two independent attenuverters, two bipolar offsets, and a shared SUM output.</p>
+          <h3>Controls and connections</h3>
+          <ul>
+            <li><strong>ATT</strong> scales the corresponding input from −100% to +100%. Negative settings invert its polarity.</li>
+            <li><strong>OFFSET</strong> adds −10 V to +10 V to the corresponding channel. Both controls are linear and start at zero.</li>
+            <li><strong>IN</strong> accepts mono CV or audio. An unpatched input is 0 V. With a polyphonic cable, VERSA CV reads the first channel.</li>
+            <li><strong>OUT</strong> provides the processed signal for that channel, limited to ±10 V.</li>
+            <li><strong>SUM</strong> adds the two processed channel signals after their individual clipping, then limits the sum to ±10 V. It works with either or both individual outputs unpatched.</li>
+          </ul>
+          <p>Each OFFSET affects only its own individual OUT. SUM includes both offsets because it adds the two processed signals. For example, with both inputs unpatched, offsets of +3 V and −1 V give +3 V and −1 V at the individual outputs and +2 V at SUM.</p>
+          <p>Patch settings restore all four controls. Initialize returns them to zero.</p>
+          <h3>Try it</h3>
+          <p>Patch an LFO into channel 1 and set <strong>ATT</strong> to +50% for half the modulation depth, or to −50% to invert it at the same depth. To turn a ±5 V LFO into a 0–5 V modulation, set <strong>ATT</strong> to +50% and <strong>OFFSET</strong> to +2.5 V. Patch a slow LFO into one channel and an envelope into the other, then send <strong>SUM</strong> to a filter cutoff CV input for a slow sweep with an accent on each note. For a steady control voltage, leave both inputs unpatched and set the offsets to +3 V and −1 V. The individual outputs give +3 V and −1 V, and <strong>SUM</strong> gives +2 V.</p>
+          <h3>Important notes</h3>
+          <p>The two channels are independent. Each <strong>OFFSET</strong> acts only on its own channel before summing. <strong>SUM</strong> adds the two processed signals, so changing either offset can shift the entire summed waveform up or down. If an output reaches ±10 V, the waveform clips at that limit. All three outputs are limited to ±10 V. VERSA CV processes mono CV and audio, and an unpatched input contributes 0 V.</p>
+        </div>
+        <img class="module-panel" src="assets/screenshots/versa-cv.png"
+             width="125" height="452" alt="Approved VERSA CV panel rendering with two rows of ATT and OFFSET knobs, two IN and OUT pairs, and a centered SUM output">
+      </div>
+    </section>
     <section id="limen-comp">
       <h2>LIMEN COMP</h2>
       <div class="module-layout">
@@ -629,6 +660,124 @@
         </div>
         <img class="module-panel" src="assets/screenshots/limen-comp.png"
              width="125" height="452" alt="LIMEN COMP panel with THRESHOLD and ATT knobs, IN and THRESH CV inputs, and two LED-equipped gate outputs">
+      </div>
+    </section>
+    <section id="fusio-mix">
+      <h2>FUSIO MIX</h2>
+      <div class="module-layout">
+        <div>
+          <h3>Overview</h3>
+          <p>FUSIO MIX is a 7 HP mono audio crossfader. Set the level of each source independently, then blend the two signals by hand or with a control voltage.</p>
+          <h3>Controls and connections</h3>
+          <ul>
+            <li><strong>IN A</strong> and <strong>IN B</strong> accept mono audio signals, nominally ±5 V.</li>
+            <li><strong>LEVEL A</strong> and <strong>LEVEL B</strong> sit below their respective inputs. Each attenuator ranges from silence at 0% to unity gain at 100%. Both start at 100%.</li>
+            <li><strong>CROSSFADE</strong> moves linearly from A alone at 0% to B alone at 100%. It starts at 50%.</li>
+            <li><strong>CV</strong> is a DC-coupled input for bipolar modulation, nominally ±10 V. Negative voltages shift the blend toward A and positive voltages shift it toward B.</li>
+            <li><strong>ATT</strong> sets the modulation depth from 0% to 100%. It starts at 0%, so CV has no effect. With CROSSFADE centered and ATT at 100%, −10 V selects A and +10 V selects B.</li>
+            <li><strong>OUT</strong> carries the mono mix.</li>
+          </ul>
+          <h3>Try it</h3>
+          <p>Patch two oscillators to <strong>IN A</strong> and <strong>IN B</strong> and monitor <strong>OUT</strong>. Turn <strong>CROSSFADE</strong> to each end and use the LEVEL knobs to match the loudness of the two sources. For a dry/wet mix, leave the first oscillator connected to IN A and send a copy of its signal through a filter to IN B. Center CROSSFADE, patch a triangle wave from <a href="#cycle-lfo">CYCLE LFO</a> to <strong>CV</strong> and slowly raise <strong>ATT</strong>. Replace the LFO with the second oscillator to hear audio-rate modulation.</p>
+          <h3>Important notes</h3>
+          <p>At the midpoint of the linear crossfade, each signal contributes half its amplitude after level adjustment. The mix can sound quieter here, especially with uncorrelated or partly correlated signals. Identical signals at equal levels and in phase retain their level throughout the fade. Signals in opposite phase can cancel each other.</p>
+          <p>Each audio input is AC-coupled through its own first-order 2 Hz DC blocker before the level control. FUSIO MIX processes only the first channel of each polyphonic cable. The four knobs use 2 ms smoothing. The CV input responds directly, even at audio rates.</p>
+        </div>
+        <img class="module-panel" src="assets/screenshots/fusio-mix.png"
+             width="125" height="452" alt="FUSIO MIX panel with both LEVEL knobs at 100%, CROSSFADE centered, ATT at zero and all jacks unpatched">
+      </div>
+    </section>
+    <section id="plica-fold">
+      <h2>PLICA FOLD</h2>
+      <div class="module-layout">
+        <div>
+          <h3>Overview</h3>
+          <p>PLICA FOLD is a 7 HP mono wavefolder. Four stages fold the peaks of a waveform back toward its center, adding harmonics. The input level shapes the result, so changing the level of a sine wave can change its tone even when the controls stay put.</p>
+          <h3>Controls and Connections</h3>
+          <ul>
+            <li><strong>IN</strong> accepts mono audio, nominally ±5 V and up to ±10 V.</li>
+            <li><strong>FOLD</strong> sets the amount of folding from 0% to 100%.</li>
+            <li><strong>SYM</strong> shifts the waveform before folding, from −100% to +100%. Center it for symmetric folding or turn it either way to bring out even harmonics.</li>
+            <li><strong>FOLD CV</strong> and <strong>SYM CV</strong> accept modulation up to ±10 V, including audio-rate signals. The small knob above each jack sets its depth. Center disables modulation, clockwise adds it and counterclockwise inverts it. At full depth, 1 V shifts the setting by 20 percentage points. Each control stays within its range.</li>
+            <li><strong>OUT</strong> delivers the folded signal with DC removed, nominally ±5 V and limited to ±10 V.</li>
+          </ul>
+          <h3>Try it</h3>
+          <p>Patch a sine or triangle wave to <strong>IN</strong> and monitor <strong>OUT</strong>. Start with <strong>FOLD</strong> at minimum and the other knobs centered. Slowly raise <strong>FOLD</strong> to 40%. Patch a slow triangle LFO to <strong>FOLD CV</strong> and turn the small left knob slightly clockwise. Move <strong>SYM</strong> away from center and listen for changes in the harmonic balance.</p>
+          <h3>Important notes</h3>
+          <p>Only the first channel of a polyphonic cable is used. Unplugging <strong>IN</strong> silences the output. With a cable connected and a zero-volt input, audio-rate <strong>SYM CV</strong> can still produce sound. A selective 2 ms crossfade softens isolated CV jumps. Closely spaced edges can still produce sharp attacks. At high pitches and strong folding, some aliasing may remain despite fixed 16× oversampling.</p>
+        </div>
+        <img class="module-panel" src="assets/screenshots/plica-fold.png"
+             width="125" height="452" alt="PLICA FOLD with FOLD at minimum, SYM and both CV attenuverters centered, and all four jacks unpatched">
+      </div>
+    </section>
+    <section id="lumen-gate">
+      <h2>LUMEN GATE</h2>
+      <div class="module-layout">
+        <div>
+          <h3>Overview</h3>
+          <p>LUMEN GATE is a 7 HP mono low-pass gate. As the gate opens, the sound gets louder and brighter. As it closes, the high harmonics fade first. A vactrol-inspired response gives even a short trigger a smooth attack and a decaying tail.</p>
+          <h3>Controls and Connections</h3>
+          <ul>
+            <li><strong>LEVEL</strong> sets the manual opening. Turn it fully down for silence between notes.</li>
+            <li><strong>RES</strong> emphasizes frequencies near the cutoff of the 12 dB/oct low-pass filter. Raise it to hear the cutoff sweep as a note fades.</li>
+            <li><strong>RESPONSE</strong> sets the decay from about 10 ms at FAST to 2 seconds at SLOW. The center setting gives about 140 ms.</li>
+            <li><strong>ATT</strong> scales the opening voltage at <strong>CV IN</strong>. With ATT fully clockwise, 10 V opens the gate fully. The CV adds to LEVEL.</li>
+            <li><strong>IN</strong> accepts mono audio, nominally ±5 V. <strong>OUT</strong> delivers the filtered, level-controlled signal.</li>
+          </ul>
+          <h3>Try it</h3>
+          <p>Patch a saw wave to <strong>IN</strong> and monitor <strong>OUT</strong>. At the default settings, send 1 ms triggers directly to <strong>CV IN</strong>. Turn <strong>RESPONSE</strong> toward SLOW until the notes just overlap.</p>
+          <p>Replace the triggers with an envelope and turn <strong>RESPONSE</strong> toward FAST to follow its release more closely. For a brighter attack, run a sine wave through PLICA FOLD before LUMEN GATE. Raise <strong>FOLD</strong> and listen to the added harmonics fade as the gate closes.</p>
+          <h3>Important notes</h3>
+          <p>Only the first channel of each input is used. Negative CV cannot lower the manual opening. A sustained gate holds the sound open. Decay begins when the control voltage falls. High resonance can raise output peaks, so leave some headroom in the next module.</p>
+        </div>
+        <img class="module-panel" src="assets/screenshots/lumen-gate.png"
+             width="125" height="452" alt="LUMEN GATE with LEVEL and RES at minimum, RESPONSE centered, ATT at maximum and all three jacks unpatched">
+      </div>
+    </section>
+    <section id="prisma">
+      <h2>PRISMA</h2>
+      <div class="module-layout">
+        <div>
+          <h3>Overview</h3>
+          <p>PRISMA is a 14 HP mono fixed filter bank. Ten filters process the same signal in parallel. Turn up individual bands to bring out the body, bite or air in a sound.</p>
+          <h3>Controls and Connections</h3>
+          <ul>
+            <li><strong>IN</strong> accepts mono audio, nominally ±5 V. Only the first channel is used.</li>
+            <li><strong>LP 100</strong> controls the low-pass filter at 100 Hz. <strong>HP 4K</strong> controls the high-pass filter at 4 kHz.</li>
+            <li>The eight band-pass filters are centered at 125, 200, 320, 500 and 800 Hz, then 1.25, 2 and 3.2 kHz.</li>
+            <li>Each knob adjusts the level of one filter from 0 to 100%. All ten start fully clockwise. The frequencies stay fixed.</li>
+            <li><strong>OUT</strong> carries the sum of the ten bands with fixed gain compensation and gentle saturation.</li>
+          </ul>
+          <h3>Try it</h3>
+          <p>Patch pink noise to <strong>IN</strong> and monitor <strong>OUT</strong>. Turn all ten knobs down. Raise <strong>500</strong> to hear a narrow band of noise, then blend in <strong>800</strong>. Add <strong>LP 100</strong> for weight and a little <strong>HP 4K</strong> for air.</p>
+          <h3>Important notes</h3>
+          <p>Overlapping bands can reinforce or partially cancel each other. With every knob up, the sound still has some color. Output level changes as you mix the bands. There is no automatic level adjustment, dry path or CV input. With all knobs down, the output is silent.</p>
+        </div>
+        <img class="module-panel" src="assets/screenshots/prisma.png"
+             width="250" height="452" alt="PRISMA with all ten level knobs fully clockwise and both jacks unpatched">
+      </div>
+    </section>
+    <section id="piastra-verb">
+      <h2>PIASTRA VERB</h2>
+      <div class="module-layout">
+        <div>
+          <h3>Overview</h3>
+          <p>PIASTRA VERB is a 7 HP stereo plate reverb inspired by the electromechanical plates of 1960s and 1970s recording studios. The sound builds quickly into a dense, wide tail with a subtle metallic sheen.</p>
+          <h3>Controls and Connections</h3>
+          <ul>
+            <li><strong>DECAY</strong> sets the nominal tail length from 0.5 to 20 seconds. It starts at 3 seconds.</li>
+            <li><strong>PRE-DELAY</strong> leaves 0 to 150 ms between the dry sound and the start of the reverb. It starts at 0 ms.</li>
+            <li><strong>TONE</strong> darkens or brightens the reverb alone. The center position preserves the plate’s original tone.</li>
+            <li><strong>MIX</strong> blends dry and wet sound from 0 to 100%. It starts at 50%.</li>
+            <li>Patch a mono source to either <strong>IN L</strong> or <strong>IN R</strong>. For stereo, use both inputs. Monitor <strong>OUT L</strong> and <strong>OUT R</strong> together to hear the stereo field.</li>
+          </ul>
+          <h3>Try it</h3>
+          <p>As an insert on a snare, try 2 seconds of decay, 20 ms of pre-delay and 25% mix. Listen for the initial hit before the plate blooms. For a shared send effect, set <strong>MIX</strong> to 100%, feed the plate from an auxiliary send and return both outputs to the mixer. Try a 5-second tail on electric piano and turn <strong>TONE</strong> slightly left.</p>
+          <h3>Important notes</h3>
+          <p>Each jack carries one channel. Only the first channel of a polyphonic input is used. Disconnecting the source lets the tail fade naturally. The Vintage Studio design keeps all four controls on the panel and deliberately omits CV inputs.</p>
+        </div>
+        <img class="module-panel" src="assets/screenshots/piastra-verb.png"
+             width="125" height="452" alt="PIASTRA VERB with 3 seconds of decay, no pre-delay, neutral tone, 50% mix and all four jacks unpatched">
       </div>
     </section>
   </main>
